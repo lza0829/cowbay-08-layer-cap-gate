@@ -8,6 +8,7 @@ import 克隆册 from "./pages/克隆册.jsx";
 import 回滚点 from "./pages/回滚点.jsx";
 import 删账 from "./pages/删账.jsx";
 import 影卷核 from "./pages/影卷核.jsx";
+import 层容量闸 from "./pages/层容量闸.jsx";
 
 const 链 = [
   ["/", "总览台"],
@@ -18,6 +19,7 @@ const 链 = [
   ["/回滚点", "回滚点"],
   ["/删账", "删账"],
   ["/影卷核", "影卷核"],
+  ["/层容量闸", "层容量闸"],
 ];
 
 export default function App() {
@@ -55,6 +57,7 @@ export default function App() {
           <Route path="/回滚点" element={<回滚点 />} />
           <Route path="/删账" element={<删账 />} />
           <Route path="/影卷核" element={<影卷核 />} />
+          <Route path="/层容量闸" element={<层容量闸 />} />
         </Routes>
       </main>
     </div>

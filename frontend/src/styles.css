@@ -77,3 +77,37 @@ th, td { padding: 9px 10px; border-bottom: 1px solid var(--线); text-align: lef
 th { background: #f3f6fa; color: var(--次); font-weight: 600; }
 .空 { color: var(--次); }
 .错 { color: #a33; white-space: pre-wrap; }
+
+/* 层容量闸 */
+.卡 h3 { margin: 0 0 8px; font-size: 15px; color: var(--次); }
+select {
+  font: inherit; border: 1px solid var(--线); border-radius: 8px;
+  padding: 8px 10px; background: #fff; color: var(--墨); font-weight: 600;
+}
+.回执 {
+  color: #26734d; background: #e8f5ee; border: 1px solid #b7dfc9;
+  border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; word-break: break-all;
+}
+.符 { color: #26734d; font-weight: 700; }
+.不符 { color: #a33; font-weight: 700; }
+.票号 { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 12px; }
+.页签 { align-self: center; color: var(--次); font-size: 13px; padding: 0 4px; }
+.仪表 {
+  position: relative; height: 22px; border: 1px solid var(--线);
+  border-radius: 6px; background: #eef2f6; overflow: hidden;
+}
+.仪表条 {
+  height: 100%; background: linear-gradient(90deg, #6f9fc9, #243447);
+  transition: width .25s ease;
+}
+.仪表条.顶 { background: linear-gradient(90deg, #d98a5f, var(--锈)); }
+.仪表字 {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; font-size: 12px; font-weight: 700; color: var(--墨);
+}
+.徽行 { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.层徽 {
+  border: 1px solid var(--线); background: #f5f8fb; border-radius: 999px;
+  padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--亮);
+}
+.层徽.顶 { border-color: var(--锈); background: var(--锈浅); color: var(--锈); }

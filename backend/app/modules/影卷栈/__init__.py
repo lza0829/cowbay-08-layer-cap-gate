@@ -86,6 +86,10 @@ def 演示清台(c) -> dict:
         "INSERT INTO 卷册(卷号,名,态,父快照,入册时) VALUES(?,?,?,?,?)",
         ("卷乙", "日志卷乙", "源", "", ts),
     )
+    from app.modules import 层容量闸
+
+    层容量闸.初始化(c)
+    层容量闸.清台(c)
     c.commit()
     return 总览(c)
 
@@ -102,13 +106,18 @@ def 总览(c) -> dict:
     }
 
 
-def 演示快照(c, 卷号: str = "卷甲") -> dict:
+def _校验可打(c, 卷号: str):
     卷 = c.execute("SELECT * FROM 卷册 WHERE 卷号=?", (卷号,)).fetchone()
     if not 卷:
         raise 影卷异常("源卷不存在")
     if 卷["态"] not in ("源", "克隆"):
         raise 影卷异常("卷态不可打快照")
-    ts = 现在()
+    return 卷
+
+
+def _落快照(c, 卷号: str, ts: str | None = None) -> dict:
+    """事务内落快照与 COW 层，不自行提交；供主链与层容量闸共用。"""
+    ts = ts or 现在()
     快照号 = 新号("快")
     层号 = 新号("层")
     摘要 = f"cow:{卷号}:{ts[-8:]}"
@@ -131,8 +140,19 @@ def 演示快照(c, 卷号: str = "卷甲") -> dict:
         "INSERT INTO cow层叠(层号,快照号,父层,序,摘要,落时) VALUES(?,?,?,?,?,?)",
         (层号, 快照号, 父层, 序, 摘要, ts),
     )
-    c.commit()
-    return {"快照号": 快照号, "层号": 层号, "层代": 代, "总览": 总览(c)}
+    return {"快照号": 快照号, "层号": 层号, "层代": 代}
+
+
+def 演示快照(c, 卷号: str = "卷甲") -> dict:
+    _校验可打(c, 卷号)
+    c.execute("BEGIN IMMEDIATE")
+    try:
+        r = _落快照(c, 卷号)
+        c.commit()
+    except Exception:
+        c.rollback()
+        raise
+    return {**r, "总览": 总览(c)}
 
 
 def 自快照克隆(c, 快照号: str) -> dict:

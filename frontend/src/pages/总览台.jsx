@@ -4,11 +4,14 @@ import { get, post } from "../api.js";
 export default function 总览台() {
   const [概, set概] = useState(null);
   const [空桩, set空桩] = useState([]);
+  const [层徽, set层徽] = useState([]);
   const [错, set错] = useState("");
   const 刷 = async () => {
     set错("");
     set概(await get("/总览"));
     set空桩(await get("/空桩"));
+    // 总览台层徽与核证同源：只展示 /容量核证 回包，禁本地加减
+    set层徽(await get("/容量核证"));
   };
   useEffect(() => {
     刷().catch((e) => set错(String(e)));
@@ -32,6 +35,20 @@ export default function 总览台() {
         <button onClick={() => 刷().catch((e) => set错(String(e)))}>刷新</button>
       </div>
       {错 && <p className="错">{错}</p>}
+      {层徽?.length > 0 && (
+        <>
+          <h2 style={{ marginTop: 18 }}>宿主卷层徽（同源容量核证，禁本地加减）</h2>
+          <div className="徽行">
+            {层徽.map((r) => (
+              <span key={r.卷号} className={`层徽${r.顶格 ? " 顶" : ""}`}>
+                {r.卷号} · 层 {r.已占}/{r.上限}
+                {r.顶格 ? " · 顶格" : ` · 余${r.余量}`} · 钉{r.钉中层数} · {r.册层对拍} · {r.核对点}
+                {r.有拒 ? ` · 拒${r.拒数}` : ""}
+              </span>
+            ))}
+          </div>
+        </>
+      )}
       {概 && (
         <div className="格">
           {Object.entries(概).map(([k, v]) => (
